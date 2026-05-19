@@ -1,0 +1,27 @@
+{
+    "build": {
+        "target": "gen",
+        "tasks": [
+            {
+                "for": "hana",
+                "src": "db",
+                "options": {
+                    "model": [
+                        "db",
+                        "rules-service/src/main/routes"
+                    ]
+                }
+            },
+            {
+                "for": "nodejs",
+                "src": "rules-service",
+                "options": {
+                    "model": [
+                        "db",
+                        "rules-service/src/main/routes"
+                    ]
+                }
+            }
+        ]
+    }
+}

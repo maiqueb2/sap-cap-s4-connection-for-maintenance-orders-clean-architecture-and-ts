@@ -1,0 +1,26 @@
+{
+    "name": "mbrf-conecta",
+    "version": "0.0.1",
+    "private": true,
+    "description": "MBRF Conecta - SAP CAP MTA Project",
+    "scripts": {
+        "bd": "npm-run-all build deploy",
+        "build": "mbt build --mtar mbrf-conecta",
+        "build:cf": "npm-run-all build:cds build:apps",
+        "build:cds": "cds build --production",
+        "build:apps": "npm-run-all --parallel build:rules-service",
+        "build:rules-service": "cd rules-service && yarn && yarn build:mta",
+        "clean": "rm -rf mta_archives gen",
+        "deploy": "cf deploy mta_archives/mbrf-conecta.mtar --retries 0 -f",
+        "undeploy": "cf undeploy mbrf-conecta --delete-services --delete-service-keys --delete-service-brokers",
+        "dev:app-service": "cd app-service && yarn dev",
+        "lint": "npm-run-all --parallel lint:*",
+        "lint:app-service": "cd app-service && yarn lint",
+        "test": "npm-run-all --parallel test:*",
+        "test:app-service": "cd app-service && yarn test:unit"
+    },
+    "devDependencies": {
+        "mbt": "^1.2.0",
+        "npm-run-all": "^4.1.5"
+    }
+}

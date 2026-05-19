@@ -1,0 +1,34 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "commonjs",
+        "outDir": "../gen/rules-service/srv",
+        "rootDir": "./",
+        "baseUrl": "./",
+        "moduleResolution": "node",
+        "skipLibCheck": true,
+        "preserveConstEnums": true,
+        "sourceMap": false,
+        "allowJs": true,
+        "strict": true,
+        "strictNullChecks": false,
+        "strictPropertyInitialization": false,
+        "esModuleInterop": true,
+        "noImplicitAny": false,
+        "paths": {
+            "@/*": [
+                "src/*"
+            ],
+            "@tests/*": [
+                "test/*"
+            ],
+            "@models/*": [
+                "./@cds-models/*/index.ts"
+            ]
+        }
+    },
+    "include": [
+        "src",
+        "test"
+    ]
+}

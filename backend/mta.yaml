@@ -1,0 +1,75 @@
+_schema-version: 3.3.0
+ID: mbrf-conecta
+version: 0.0.1
+description: "MBRF Conecta - SAP CAP MTA Project"
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - yarn
+        - yarn build:cf
+
+modules:
+  # rules-service Service
+  - name: mbrf-conecta-rules-srv
+    type: nodejs
+    path: gen/rules-service
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+      memory: 256M
+    build-parameters:
+      builder: custom
+      commands:
+        - cp ../../rules-service/.cdsrc.json .
+        - node srv/src/main/scripts/replace-csn-source.js
+    provides:
+      - name: mbrf-conecta-rules-service-api
+        properties:
+          mbrf-conecta-rules-service-url: ${default-url}
+    properties:
+      OPTIMIZE_MEMORY: true
+    requires:
+      - name: mbrf-conecta-db
+      - name: mbrf-conecta-uaa
+
+  - name: mbrf-conecta-db-deployer
+    type: hdb
+    path: gen/db
+    build-parameters:
+      ignore:
+        - node_modules/
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+    requires:
+      - name: mbrf-conecta-db
+        properties:
+          TARGET_CONTAINER: '~{hdi-container-name}'
+
+resources:
+  # rules-service HDI Container
+  - name: mbrf-conecta-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      config:
+        schema: MBRF_CONECTA
+        makeUniqueName: false
+    properties:
+      hdi-container-name: '${service-name}'
+      hdi-service-name: ${service-name}
+
+  # XSUAA
+  - name: mbrf-conecta-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: mbrf-conecta-${space}
+        tenant-mode: dedicated

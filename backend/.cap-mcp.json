@@ -1,0 +1,15 @@
+{
+    "version": "1.0.0",
+    "architecture": "clean",
+    "project": {
+        "name": "mbrf-conecta",
+        "description": "MBRF Conecta - SAP CAP MTA Project"
+    },
+    "services": [
+        {
+            "name": "rules-service",
+            "path": "/api/rules"
+        }
+    ],
+    "entities": []
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+gen/
+mta_archives/
+@cds-models/
+coverage/
+*.log
+.env
+.env.local
+.DS_Store
+db.sqlite*
+Makefile*
